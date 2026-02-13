@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Smritu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --deep-red: #c9184a;
+            --bg-color: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.75);
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Hearts */
+        .bg-heart {
+            position: absolute;
+            top: -10vh;
+            background: rgba(255, 192, 203, 0.5);
+            filter: blur(2px);
+            transform: rotate(45deg);
+            animation: float 15s infinite ease-in;
+            z-index: 0;
+        }
+        .bg-heart::before, .bg-heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .bg-heart::before { left: -50%; }
+        .bg-heart::after { top: -50%; }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(45deg) scale(0.5); opacity: 0; }
+            30% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 45px 30px;
+            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #880e4f;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        p.subtitle {
+            color: #a35d6a;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Scratch Card Area */
+        .scratch-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            background: white;
+            border: 2px solid #fff;
+        }
+
+        .secret-message {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            color: var(--deep-red);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.4;
+            z-index: 1;
+            user-select: none;
+            background-image: radial-gradient(#fff0f3 20%, transparent 20%), radial-gradient(#fff0f3 20%, transparent 20%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        .instruction {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #aaa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* The Special Button */
+        .btn {
+            position: relative;
+            margin-top: 35px;
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 35px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* TEXT RAIN ANIMATION STYLES */
+        .text-drop {
+            position: absolute;
+            top: -50px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            color: var(--deep-red);
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            white-space: nowrap;
+            text-shadow: 0 2px 5px rgba(255, 255, 255, 0.8);
+            will-change: transform, opacity;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(20deg);
+                opacity: 0.5;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1>For You, Smritu ❤️</h1>
+            <p class="subtitle">My heart feels heavy without you.<br>There's a secret message hidden below.</p>
+
+            <div class="scratch-container">
+                <div class="secret-message">
+                    "Smritu meri jaan sorry babu maaf kerdo sorry❤️ hojata hai nah glti hamse bhi kbhi kbhi"
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+
+            <p class="instruction">✨ Scratch delicately to reveal ✨</p>
+
+            <button class="btn" id="loveRainBtn">Click ME ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Background Hearts Setup ---
+        const heartsContainer = document.getElementById('hearts-container');
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.style.width = Math.random() * 30 + 20 + 'px';
+                heart.style.height = heart.style.width;
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 8 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // --- 2. Scratch Card Logic ---
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.querySelector('.scratch-container');
+        
+        let width = container.offsetWidth;
+        let height = container.offsetHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        // Create the "Rose Gold" Scratch Overlay with elegant gradient
+        const gradient = ctx.createLinearGradient(0, 0, width, height);
+        gradient.addColorStop(0, '#fbc2eb');
+        gradient.addColorStop(0.5, '#a6c1ee');
+        gradient.addColorStop(1, '#fbc2eb');
+        
+        // Simulating a foil look
+        ctx.fillStyle = "#e0c3fc"; 
+        ctx.fillRect(0, 0, width, height);
+        
+        // Overlay a second gradient for shine
+        const shine = ctx.createLinearGradient(0, 0, width, 0);
+        shine.addColorStop(0, '#ffecd2');
+        shine.addColorStop(1, '#fcb69f');
+        ctx.fillStyle = shine;
+        ctx.fillRect(0, 0, width, height);
+
+        // Add "Scratch Me" Text
+        ctx.fillStyle = "#fff";
+        ctx.font = "600 24px Poppins";
+        ctx.textAlign = "center";
+        ctx.shadowColor = "rgba(0,0,0,0.1)";
+        ctx.shadowBlur = 5;
+        ctx.fillText("Scratch Gently ❤️", width/2, height/2);
+
+        let isDrawing = false;
+        
+        const getMousePos = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        };
+
+        const draw = (e) => {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getMousePos(e);
+            
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 25, 0, Math.PI * 2);
+            ctx.fill();
+        };
+
+        const startDraw = (e) => { isDrawing = true; draw(e); };
+        const endDraw = () => { isDrawing = false; checkProgress(); };
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw);
+        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchend', endDraw);
+
+        let revealed = false;
+        function checkProgress() {
+            if (revealed) return;
+            const imageData = ctx.getImageData(0, 0, width, height);
+            let zeros = 0;
+            for (let i = 3; i < imageData.data.length; i += 4) {
+                if (imageData.data[i] === 0) zeros++;
+            }
+            if (zeros > (width * height) * 0.4) {
+                revealed = true;
+                canvas.style.transition = 'opacity 0.5s ease';
+                canvas.style.opacity = '0';
+                setTimeout(() => canvas.style.display = 'none', 500);
+                triggerConfetti();
+            }
+        }
+
+        function triggerConfetti() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff8fa3']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff8fa3']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // --- 3. THE LOVE RAIN LOGIC ---
+        const btn = document.getElementById('loveRainBtn');
+        const phrases = ["I love you Smritu ❤️", "Sorry ❤️", "Smritu Meri Jaan ❤️", "Please forgive me 🌹", "Sorry ❤️"];
+        
+        btn.addEventListener('click', () => {
+            // Trigger 30 drops over a short period
+            let count = 0;
+            const rainInterval = setInterval(() => {
+                createRainDrop();
+                count++;
+                if(count > 40) clearInterval(rainInterval);
+            }, 100);
+        });
+
+        function createRainDrop() {
+            const drop = document.createElement('div');
+            drop.classList.add('text-drop');
+            drop.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            // Random horizontal position
+            drop.style.left = Math.random() * 90 + 5 + 'vw';
+            
+            // Random Font Size for depth
+            const size = Math.random() * 1.5 + 1.2; // 1.2rem to 2.7rem
+            drop.style.fontSize = size + 'rem';
+            
+            // Random Fall Speed
+            const duration = Math.random() * 3 + 2; // 2s to 5s
+            drop.style.animation = `fall ${duration}s linear forwards`;
+            
+            // Random Color variation (Pink to Deep Red)
+            const colors = ['#ff4d6d', '#c9184a', '#ff006e', '#800f2f'];
+            drop.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(drop);
+
+            // Remove element after animation finishes
+            setTimeout(() => {
+                drop.remove();
+            }, duration * 1000);
+        }
+
+    </script>
+</body>
+</html>
